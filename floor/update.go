@@ -48,7 +48,12 @@ func (f *Floor) updateGridFloor(topLeftX, topLeftY int) {
 func (f *Floor) updateFromFileFloor(topLeftX, topLeftY int) {
 
 	f.content = make([][]int, configuration.Global.NumTileY)
-
+	for i := range f.content {
+		f.content[i] = make([]int, configuration.Global.NumTileX)
+		for j := range f.content[i] {
+			f.content[i][j] = -1
+		}
+	}
 	relY := 0
 	for absY := topLeftY; absY < topLeftY+configuration.Global.NumTileY; absY++ {
 		relX := 0
@@ -65,3 +70,11 @@ func (f *Floor) updateFromFileFloor(topLeftX, topLeftY int) {
 func (f *Floor) updateQuadtreeFloor(topLeftX, topLeftY int) {
 	f.quadtreeContent.GetContent(topLeftX, topLeftY, f.content)
 }
+
+/*
+for i:=0;i<configuration.Global.NumTileY;i++{
+	for j:=0;j<configuration.Global.NumTileX;j++{
+
+	}
+}
+*/
