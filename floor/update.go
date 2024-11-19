@@ -1,6 +1,8 @@
 package floor
 
 import (
+	"fmt"
+
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 )
 
@@ -41,25 +43,38 @@ func (f *Floor) updateGridFloor(topLeftX, topLeftY int) {
 	}
 }
 
+func (f *Floor) resetContent() {
+	f.content = make([][]int, configuration.Global.NumTileY)
+
+	for contentY := range f.content {
+		f.content[contentY] = make([]int, configuration.Global.NumTileX)
+		for contentX := range f.content[contentY] {
+			f.content[contentY][contentX] = -1
+		}
+	}
+}
+
 // le sol est récupéré depuis un tableau, qui a été lu dans un fichier
 //
 // la version actuelle recopie fullContent dans content, ce qui n'est pas
 // le comportement attendu dans le rendu du projet
 func (f *Floor) updateFromFileFloor(topLeftX, topLeftY int) {
 
-	f.content = make([][]int, configuration.Global.NumTileY)
-	for i := range f.content {
-		f.content[i] = make([]int, configuration.Global.NumTileX)
-		for j := range f.content[i] {
-			f.content[i][j] = -1
-		}
-	}
+	f.resetContent()
+
+	configuration.Debug = fmt.Sprintf("tLX: %d, tLY: %d", topLeftX, topLeftY)
+
 	relY := 0
 	for absY := topLeftY; absY < topLeftY+configuration.Global.NumTileY; absY++ {
+
 		relX := 0
-		f.content[relX] = make([]int, configuration.Global.NumTileX)
 		for absX := topLeftX; absX < topLeftX+configuration.Global.NumTileX; absX++ {
-			f.content[relY][relX] = f.fullContent[absY][absX]
+
+			if absY < 0 || absX < 0 || absY >= len(f.fullContent) || absX >= len(f.fullContent[absY]) {
+				f.content[relY][relX] = -1
+			} else {
+				f.content[relY][relX] = f.fullContent[absY][absX]
+			}
 			relX++
 		}
 		relY++
@@ -70,11 +85,3 @@ func (f *Floor) updateFromFileFloor(topLeftX, topLeftY int) {
 func (f *Floor) updateQuadtreeFloor(topLeftX, topLeftY int) {
 	f.quadtreeContent.GetContent(topLeftX, topLeftY, f.content)
 }
-
-/*
-for i:=0;i<configuration.Global.NumTileY;i++{
-	for j:=0;j<configuration.Global.NumTileX;j++{
-
-	}
-}
-*/

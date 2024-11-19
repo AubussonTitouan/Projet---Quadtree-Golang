@@ -82,6 +82,10 @@ func (g Game) drawDebug(screen *ebiten.Image) {
 	ebitenutil.DebugPrintAt(screen, "Camera:", xMaxPos+2*configuration.Global.TileSize, 0)
 	ebitenutil.DebugPrintAt(screen, fmt.Sprint("(", g.camera.X, ",", g.camera.Y, ")"), xMaxPos+2*configuration.Global.TileSize+configuration.Global.TileSize/2, ySpace)
 
-	ebitenutil.DebugPrintAt(screen, "Character:", xMaxPos+2*configuration.Global.TileSize, 3*ySpace)
-	ebitenutil.DebugPrintAt(screen, fmt.Sprint("(", g.character.X, ",", g.character.Y, ")"), xMaxPos+2*configuration.Global.TileSize+configuration.Global.TileSize/2, 4*ySpace)
+	ebitenutil.DebugPrintAt(screen, "Character:", xMaxPos+2*configuration.Global.TileSize, 2*ySpace)
+	ebitenutil.DebugPrintAt(screen, fmt.Sprint("(", g.character.X, ",", g.character.Y, ")"), xMaxPos+2*configuration.Global.TileSize+configuration.Global.TileSize/2, 3*ySpace)
+
+	ebitenutil.DebugPrintAt(screen, "Custom debug:", xMaxPos+1*configuration.Global.TileSize, 4*ySpace)
+	ebitenutil.DebugPrintAt(screen, configuration.Debug, xMaxPos+1*configuration.Global.TileSize+configuration.Global.TileSize/2, 5*ySpace)
+
 }

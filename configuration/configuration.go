@@ -55,6 +55,7 @@ type Configuration struct {
 // cette variable qu'il faut lire (configuration.Global)
 // pour accéder à la configuration depuis d'autres paquets.
 var Global Configuration
+var Debug string
 
 // Load se charge de lire un fichier de configuration, de
 // remplir les champs obtenus par simple lecture, puis
