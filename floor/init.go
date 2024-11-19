@@ -1,0 +1,77 @@
+package floor
+
+import (
+	"bufio"
+	"fmt"
+	"log"
+	"os"
+	"strconv"
+
+	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
+	"gitlab.univ-nantes.fr/jezequel-l/quadtree/quadtree"
+)
+
+// Init initialise les structures de données internes de f.
+func (f *Floor) Init() {
+	f.content = make([][]int, configuration.Global.NumTileY)
+	for y := 0; y < len(f.content); y++ {
+		f.content[y] = make([]int, configuration.Global.NumTileX)
+	}
+
+	switch configuration.Global.FloorKind {
+	case FromFileFloor:
+		f.fullContent = readFloorFromFile(configuration.Global.FloorFile)
+	case QuadTreeFloor:
+		f.quadtreeContent = quadtree.MakeFromArray(readFloorFromFile(configuration.Global.FloorFile))
+	}
+}
+
+func logFloorFileFatal(errorMsg, fileName string, height int) {
+	log.Fatal(errorMsg, "(Reading floor file ", fileName, " on line ", height+1, ")")
+}
+
+// lecture du contenu d'un fichier représentant un terrain
+// pour le stocker dans un tableau
+func readFloorFromFile(fileName string) (floorContent [][]int) {
+	file, err := os.Open(fileName)
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	defer file.Close()
+
+	scanner := bufio.NewScanner(file)
+	width := 0
+	height := 0
+
+	floorContent = make([][]int, 0)
+
+	for scanner.Scan() {
+		line := scanner.Text()
+		lineLength := len(line)
+
+		if width != lineLength {
+			if width == 0 {
+				width = lineLength // Set the width to the first line length
+			} else {
+				logFloorFileFatal(fmt.Sprintf("Expected a length of %d", width), fileName, height)
+			}
+		}
+
+		floorContent = append(floorContent, make([]int, width)) // Append a width sized slice to floorContent
+
+		for i := 0; i < lineLength; i++ {
+			floorTile, err := strconv.Atoi(string(line[i]))
+
+			if err != nil {
+				logFloorFileFatal("Failed to Parse floor tile to int", fileName, height)
+			}
+			// fmt.Println(floorTile, " --> ", floorContent)
+			floorContent[height][i] = floorTile
+		}
+		height++
+	}
+	//fmt.Println(floorContent)
+	return floorContent
+}
