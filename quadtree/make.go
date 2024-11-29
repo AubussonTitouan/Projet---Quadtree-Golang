@@ -1,5 +1,9 @@
 package quadtree
 
+import (
+	"fmt"
+)
+
 // MakeFromArray construit un quadtree représentant un terrain
 // étant donné un tableau représentant ce terrain.
 func MakeFromArray(floorContent [][]int) (q Quadtree) {
@@ -11,11 +15,13 @@ func MakeFromArray(floorContent [][]int) (q Quadtree) {
 			height:   len(floorContent),
 			topLeftX: 0,
 			topLeftY: 0,
+			isLeaf:   false,
 		},
 	}
 
 	q.root.appendChildren(floorContent)
-	q.root.isHomogeneous()
+	//q.root.isHomogeneous()
+	fmt.Println(q.GetAsText("quadtree"))
 
 	return q
 }
@@ -43,71 +49,58 @@ func (n *node) isHomogeneous() (homogenous bool) {
 	return false
 }
 
-func (n *node) getContentSlice(content [][]int) (slice [][]int) {
-	return content[n.topLeftY : n.topLeftY+n.height][n.topLeftX : n.topLeftX+n.width]
-}
-
 /*
  * appendChildren permet de créer les enfants d'un noeud et de leur attribuer leur contenu.
  */
 func (n *node) appendChildren(content [][]int) {
+	w, h := n.width, n.height
 
-	h := len(content)
-	w := len(content[0])
-
-	if h == 1 && w == 1 {
-		n.content = content[0][0]
+	// Base case - don't split if too small
+	if w <= 1 || h <= 1 {
 		n.isLeaf = true
+		n.content = content[n.topLeftY][n.topLeftX]
 		return
 	}
 
-	childTopLeft := &node{
-		width:    w / 2,
-		height:   h / 2,
+	// Calculate child dimensions
+	childWidth := w / 2
+	childHeight := h / 2
+
+	// Create child nodes with correct coordinates
+	n.topLeftNode = &node{
+		width:    childWidth,
+		height:   childHeight,
 		topLeftX: n.topLeftX,
 		topLeftY: n.topLeftY,
+		isLeaf:   false,
 	}
-	childTopRight := &node{
-		width:    w - w/2,
-		height:   h / 2,
-		topLeftX: n.topLeftX + w/2,
+
+	n.topRightNode = &node{
+		width:    w - childWidth,
+		height:   childHeight,
+		topLeftX: n.topLeftX + childWidth,
 		topLeftY: n.topLeftY,
+		isLeaf:   false,
 	}
-	childBottomLeft := &node{
-		width:    w / 2,
-		height:   h - h/2,
+
+	n.bottomLeftNode = &node{
+		width:    childWidth,
+		height:   h - childHeight,
 		topLeftX: n.topLeftX,
-		topLeftY: n.topLeftY + h/2,
-	}
-	childBottomRight := &node{
-		width:    w - w/2,
-		height:   h - h/2,
-		topLeftX: n.topLeftX + w/2,
-		topLeftY: n.topLeftY + h/2,
+		topLeftY: n.topLeftY + childHeight,
+		isLeaf:   false,
 	}
 
-	if h > 1 && w > 1 {
-		childTopLeft.appendChildren(childTopLeft.getContentSlice(content))         // TopLeft
-		childTopRight.appendChildren(childTopRight.getContentSlice(content))       // TopRight
-		childBottomLeft.appendChildren(childBottomLeft.getContentSlice(content))   // BotomLeft
-		childBottomRight.appendChildren(childBottomRight.getContentSlice(content)) // BotomRight
-	} else {
-		if h == 1 { // Case where h = 1 and w = 1 is already handled, so we can assume that w = 2
-			childTopLeft.content = content[0][0]
-			childTopLeft.height = 1 // We need to set the height to 1 because 1/2 = 0 (in the definition of children)
-			childTopLeft.isLeaf = true
+	n.bottomRightNode = &node{
+		width:    w - childWidth,
+		height:   h - childHeight,
+		topLeftX: n.topLeftX + childWidth,
+		topLeftY: n.topLeftY + childHeight,
+		isLeaf:   false,
+	}
 
-			childTopRight.content = content[0][1]
-			childTopRight.height = 1
-			childTopRight.isLeaf = true
-		} else { // We can assume that h = 2 and w = 1
-			childTopLeft.content = content[0][0]
-			childTopLeft.width = 1
-			childTopLeft.isLeaf = true
-
-			childBottomLeft.content = content[1][0]
-			childBottomLeft.width = 1
-			childBottomLeft.isLeaf = true
-		}
+	// Recursive calls only if dimensions allow
+	for _, child := range []*node{n.topLeftNode, n.topRightNode, n.bottomLeftNode, n.bottomRightNode} {
+		child.appendChildren(content)
 	}
 }
