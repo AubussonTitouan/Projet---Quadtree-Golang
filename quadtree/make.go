@@ -1,8 +1,35 @@
-package quadtree
+/*
 
-import (
-	"fmt"
-)
+
+░░░░░░░░░░░░▄▄░░░░░░░░░░░░░░░░░░░░░░
+░░░░░░░░░░▄▄█▀▀▀███▀▀▀▄▄▄░░░░░░░░░░░
+░░░░░░▄▄▀▀▄▄▄▄▄▄▄▄▄██▄▄░░████▀▀░░░░░
+░░░░▄▀░░░░▀█▄░░░░▀██▀░░░▀██▄▄▀▄▄░░░░
+░░▄▀░░░░░░░░░▀▀▀▀▀▀░░░░░░▀▄░▀████░░░
+░▄▀░░░░░░▄█░▄▄▄▄▀▀▀▀▀▀▀▄▄▄░▀▀▀▀▀░█▄░
+▄▀░░░░░░░░█▄░░░░░░░▀▀▀▀▄▄▄▀█▄░░░░░█░
+█░░░░░░░░░░░░░░░░░░░░░░░░░▀░▀█░░░░░█
+█░░░░░░░░░░░░░░░░░░░░░░░░░░░░▀█░░░░█
+▀▄░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▄█
+░█▄░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░█░
+░░▀▄░░░░░░░░░░░░░░░░░░░░░░░░░░░░░█░░
+░░░▀█▄░░░░░░░░░░░░░░░░░░░░░░░░░▄▀░░░
+░░░░░░▀▄▄░░░░░░░░░░░░░░░░░░░▄▄▀░░░░░
+░░░░░░░░░▀▀▄▄▄░░░░░░░░░▄▄▄▀▀░░░░░░░░
+░░░░░░░░░░░░░░▀▀▀▀▀█▀▀▀░░░░░░░░░░░░░
+░░░░░░░░░░░░░░░░░░█████░░░░░░░░░░░░░
+░░░░░░░░░░░░░░░░░█░█░░░██░░░░░░░░░░░
+░░░░░░░░░░░░░░░░█░░██░░░░█░░░░░░░░░░
+░░░░░░░░░░░░░░░█░░░░██░░░░█░░░░░░░░░
+░░░░░░░░░░░░░░█░░░░░░██░░░░██░░░░░░░
+░░░░░░░░░░░▄██░░░░░░░░██░░░░█▄░░░░░░
+░░░░░░░░░░░▄█░░░░░░░░░░██░░░░█▄░░░░░
+░░░░░░░░░░░░░░░░░░░░░░░██░░░░░░░░░░░
+
+
+*/
+
+package quadtree
 
 // MakeFromArray construit un quadtree représentant un terrain
 // étant donné un tableau représentant ce terrain.
@@ -20,33 +47,8 @@ func MakeFromArray(floorContent [][]int) (q Quadtree) {
 	}
 
 	q.root.appendChildren(floorContent)
-	//q.root.isHomogeneous()
-	fmt.Println(q.GetAsText("quadtree"))
 
 	return q
-}
-
-// isHomogeneous vérifie si le contenu d'un noeud est homogène.
-// Si ce n'est pas une feuille mais qu'il est homogène, on l'agrandit et le transforme en feuille.
-// Ainsi un appel sur la route principale permet d'optimiser le quadtree. (Fonction récursive)
-func (n *node) isHomogeneous() (homogenous bool) {
-	if n.isLeaf {
-		return true
-	}
-	if n.bottomLeftNode.isHomogeneous() && n.bottomRightNode.isHomogeneous() && n.topLeftNode.isHomogeneous() && n.topRightNode.isHomogeneous() {
-		content := n.topLeftNode.content
-
-		if n.topRightNode.content == content || n.bottomLeftNode.content == content || n.bottomRightNode.content == content {
-			n.content = content
-			n.isLeaf = true
-			n.width = n.topLeftNode.width + n.topRightNode.width
-			n.height = n.topLeftNode.height + n.bottomLeftNode.height
-			n.topLeftNode, n.topRightNode, n.bottomLeftNode, n.bottomRightNode = nil, nil, nil, nil // Let the Garbage Collector do its job
-			return true
-		}
-		return false
-	}
-	return false
 }
 
 /*
@@ -55,8 +57,14 @@ func (n *node) isHomogeneous() (homogenous bool) {
 func (n *node) appendChildren(content [][]int) {
 	w, h := n.width, n.height
 
+	if w == 0 || h == 0 {
+		n.isLeaf = true
+		n.content = 0
+		return
+	}
+
 	// Base case - don't split if too small
-	if w <= 1 || h <= 1 {
+	if w == 1 && h == 1 {
 		n.isLeaf = true
 		n.content = content[n.topLeftY][n.topLeftX]
 		return
@@ -103,4 +111,39 @@ func (n *node) appendChildren(content [][]int) {
 	for _, child := range []*node{n.topLeftNode, n.topRightNode, n.bottomLeftNode, n.bottomRightNode} {
 		child.appendChildren(content)
 	}
+
+	isHomogeneous := true
+	childContent := -1
+
+	for _, child := range []*node{n.topLeftNode, n.topRightNode, n.bottomLeftNode, n.bottomRightNode} {
+		if child.width == 0 || child.height == 0 {
+			continue
+		}
+
+		if child.isLeaf {
+			if childContent == -1 {
+				childContent = child.content
+			} else if child.content != childContent {
+				isHomogeneous = false
+				break
+			}
+		} else {
+			isHomogeneous = false
+			break
+		}
+
+	}
+
+	if isHomogeneous {
+		n.isLeaf = true
+		n.content = childContent
+
+		// Set all children nodes to nil to make GC make its job
+		n.topLeftNode = nil
+		n.topRightNode = nil
+		n.bottomLeftNode = nil
+		n.bottomRightNode = nil
+
+	}
+
 }

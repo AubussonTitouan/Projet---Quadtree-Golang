@@ -11,29 +11,31 @@ import (
 // de temps, c'est-à-dire tous les 1/60 secondes.
 func (c *Character) Update(blocking [4]bool) {
 
+	movingBy := 5
+
 	if !c.moving {
 		if ebiten.IsKeyPressed(ebiten.KeyRight) {
 			c.orientation = orientedRight
 			if !blocking[1] {
-				c.xInc = 1
+				c.xInc = movingBy
 				c.moving = true
 			}
 		} else if ebiten.IsKeyPressed(ebiten.KeyLeft) {
 			c.orientation = orientedLeft
 			if !blocking[3] {
-				c.xInc = -1
+				c.xInc = -movingBy
 				c.moving = true
 			}
 		} else if ebiten.IsKeyPressed(ebiten.KeyUp) {
 			c.orientation = orientedUp
 			if !blocking[0] {
-				c.yInc = -1
+				c.yInc = -movingBy
 				c.moving = true
 			}
 		} else if ebiten.IsKeyPressed(ebiten.KeyDown) {
 			c.orientation = orientedDown
 			if !blocking[2] {
-				c.yInc = 1
+				c.yInc = movingBy
 				c.moving = true
 			}
 		}
