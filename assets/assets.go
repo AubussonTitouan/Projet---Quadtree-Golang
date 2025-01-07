@@ -1,18 +1,18 @@
 package assets
 
 import (
+	"bufio"
 	"bytes"
 	"image"
 	"log"
+	"os"
 
 	_ "embed"
 	_ "image/png"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 )
-
-//go:embed floor.png
-var floorBytes []byte
 
 // FloorImage contient une version compatible avec Ebitengine de l'image
 // qui contient les différents éléments qui peuvent s'afficher au sol
@@ -36,7 +36,14 @@ var CharacterImage *ebiten.Image
 // les images du jeu en structures de données compatibles avec Ebitengine.
 // Ces structures de données sont stockées dans les variables définies ci-dessus.
 func Load() {
-	decoded, _, err := image.Decode(bytes.NewReader(floorBytes))
+	file, err := os.Open(configuration.Global.FloorTexture)
+	if err != nil {
+		log.Fatal("Error while opening floor texture", err)
+	}
+	defer file.Close()
+	reader := bufio.NewReader(file)
+
+	decoded, _, err := image.Decode(reader)
 	if err != nil {
 		log.Fatal(err)
 	}

@@ -16,15 +16,21 @@ func (f Floor) Draw(screen *ebiten.Image) {
 	for y := range f.content {
 		for x := range f.content[y] {
 			if f.content[y][x] != -1 {
-				op := &ebiten.DrawImageOptions{}
-				op.GeoM.Translate(float64(x*configuration.Global.TileSize), float64(y*configuration.Global.TileSize))
+				if f.content[y][x] == 4 {
+					
+				} else {
+					op := &ebiten.DrawImageOptions{}
+					op.GeoM.Translate(float64(x*configuration.Global.TileSize), float64(y*configuration.Global.TileSize))
 
-				shiftX := f.content[y][x] * configuration.Global.TileSize
+					shiftX := f.content[y][x] * configuration.Global.TileSize
 
-				screen.DrawImage(assets.FloorImage.SubImage(
-					image.Rect(shiftX, 0, shiftX+configuration.Global.TileSize, configuration.Global.TileSize),
-				).(*ebiten.Image), op)
+					screen.DrawImage(assets.FloorImage.SubImage(
+						image.Rect(shiftX, 0, shiftX+configuration.Global.TileSize, configuration.Global.TileSize),
+					).(*ebiten.Image), op)
+					}
 			}
+			
+			
 		}
 	}
 

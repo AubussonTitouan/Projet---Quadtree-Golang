@@ -8,14 +8,28 @@
     "NumTileForDebug": 6,
     "CameraMode": 1,
     "FloorKind": 2,
+    "FloorTexture": "../assets/floor.png",
     "FloorFile": "../floor-files/yo",
     
     "Extensions": {
         "ImageMapMaker": {
             "Enabled": true,
-            "MapMakerFile": "../extensions/imagemapmaker/assets/character.png",
+            "MapMakerFile": "../extensions/imagemapmaker/assets/shereko.jpg",
             "SaveAs": "../floor-files/yobgdelastreet"
+        },
+        "ProceduralGeneration": { 
+            "Enabled": false,
+            "Seed": 0,
+            "Size": 50
+        },
+        "WalkOnWater":{
+            "Enabled": true
+        },
+        "Animation":{
+            "Enabled":true,
+            "Water":true
         }
+
     }
 
     

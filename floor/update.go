@@ -16,8 +16,10 @@ import (
 // Mais cela permet de découpler le calcul de l'affichage.
 func (f *Floor) Update(camXPos, camYPos int) {
 
-	if ebiten.IsKeyPressed(ebiten.KeyEnter) {
-		f.Init()
+	if configuration.Global.DebugMode {
+		if ebiten.IsKeyPressed(ebiten.KeyR) {
+			f.Init()
+		}
 	}
 
 	topLeftX := camXPos - configuration.Global.ScreenCenterTileX
