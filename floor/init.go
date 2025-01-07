@@ -1,8 +1,12 @@
 package floor
 
 import (
+	"bufio"
+	"fmt"
 	"log"
 	"math/rand"
+	"os"
+	"strconv"
 
 	"github.com/aquilax/go-perlin"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
@@ -39,55 +43,55 @@ func logFloorFileFatal(errorMsg, fileName string, height int) {
 // lecture du contenu d'un fichier représentant un terrain
 // pour le stocker dans un tableau
 func readFloorFromFile(fileName string) (floorContent [][]int) {
-	configuration.MaxTile.X = 300
+	/*configuration.MaxTile.X = 300
 	configuration.MaxTile.Y = 300
 	return generateMap()
-	/*
-		file, err := os.Open(fileName)
-
-		if err != nil {
-			log.Fatal(err)
-		}
-
-		defer file.Close()
-
-		scanner := bufio.NewScanner(file)
-		width := 0
-		height := 0
-
-		floorContent = make([][]int, 0)
-
-		for scanner.Scan() {
-			line := scanner.Text()
-			lineLength := len(line)
-
-			if width != lineLength {
-				if width == 0 {
-					width = lineLength // Set the width to the first line length
-				} else {
-					logFloorFileFatal(fmt.Sprintf("Expected a length of %d", width), fileName, height)
-				}
-			}
-
-			floorContent = append(floorContent, make([]int, width)) // Append a width sized slice to floorContent
-
-			for i := 0; i < lineLength; i++ {
-				floorTile64, err := strconv.ParseInt(string(line[i]), 16, 16)
-				floorTile := int(floorTile64)
-
-				if err != nil {
-					logFloorFileFatal("Failed to Parse floor tile to int", fileName, height)
-				}
-				// fmt.Println(floorTile, " --> ", floorContent)
-				floorContent[height][i] = floorTile
-			}
-			height++
-		}
-
-		configuration.MaxTile = configuration.MaxNumberTile{X: width, Y: height}
-		//fmt.Println(floorContent)
-		return floorContent
 	*/
+
+	file, err := os.Open(fileName)
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	defer file.Close()
+
+	scanner := bufio.NewScanner(file)
+	width := 0
+	height := 0
+
+	floorContent = make([][]int, 0)
+
+	for scanner.Scan() {
+		line := scanner.Text()
+		lineLength := len(line)
+
+		if width != lineLength {
+			if width == 0 {
+				width = lineLength // Set the width to the first line length
+			} else {
+				logFloorFileFatal(fmt.Sprintf("Expected a length of %d", width), fileName, height)
+			}
+		}
+
+		floorContent = append(floorContent, make([]int, width)) // Append a width sized slice to floorContent
+
+		for i := 0; i < lineLength; i++ {
+			floorTile64, err := strconv.ParseInt(string(line[i]), 16, 16)
+			floorTile := int(floorTile64)
+
+			if err != nil {
+				logFloorFileFatal("Failed to Parse floor tile to int", fileName, height)
+			}
+			// fmt.Println(floorTile, " --> ", floorContent)
+			floorContent[height][i] = floorTile
+		}
+		height++
+	}
+
+	configuration.MaxTile = configuration.MaxNumberTile{X: width, Y: height}
+	//fmt.Println(floorContent)
+	return floorContent
 }
 
 // Génère une carte procédurale en 2D

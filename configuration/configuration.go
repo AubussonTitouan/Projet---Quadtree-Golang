@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"log"
 	"os"
+
+	"gitlab.univ-nantes.fr/jezequel-l/quadtree/extensions"
 )
 
 // Configuration définit les élèments de la configuration
@@ -47,6 +49,7 @@ type Configuration struct {
 
 	ScreenWidth, ScreenHeight            int `json:"-"`
 	ScreenCenterTileX, ScreenCenterTileY int `json:"-"`
+	Extensions                           extensions.ExtensionConfigurations
 }
 
 type MaxNumberTile struct {

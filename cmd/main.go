@@ -7,10 +7,19 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
+	"gitlab.univ-nantes.fr/jezequel-l/quadtree/extensions/imagemapmaker"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/game"
 
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/assets"
 )
+
+func initExtensions() {
+	exts := configuration.Global.Extensions
+
+	if exts.ImageMapMaker.Enabled {
+		imagemapmaker.Enable()
+	}
+}
 
 func main() {
 
@@ -22,6 +31,7 @@ func main() {
 	configuration.Load(configFileName)
 
 	assets.Load()
+	initExtensions()
 
 	g := &game.Game{}
 	g.Init()

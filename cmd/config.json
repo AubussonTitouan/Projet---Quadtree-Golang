@@ -1,12 +1,22 @@
 {
     "DebugMode": false,
-    "NumTileX": 9,
-    "NumTileY": 9,
+    "NumTileX": 52,
+    "NumTileY": 52,
     "TileSize": 16,
     "NumCharacterAnimImages": 1,
     "NumFramePerCharacterAnimImage":4,
     "NumTileForDebug": 6,
     "CameraMode": 1,
     "FloorKind": 2,
-    "FloorFile": "../floor-files/yo"
+    "FloorFile": "../floor-files/yo",
+    
+    "Extensions": {
+        "ImageMapMaker": {
+            "Enabled": true,
+            "MapMakerFile": "../extensions/imagemapmaker/assets/character.png",
+            "SaveAs": "../floor-files/yobgdelastreet"
+        }
+    }
+
+    
 }
