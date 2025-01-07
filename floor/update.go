@@ -3,6 +3,7 @@ package floor
 import (
 	"fmt"
 
+	"github.com/hajimehoshi/ebiten/v2"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 )
 
@@ -14,6 +15,11 @@ import (
 // On aurait pu se passer de cette fonction et tout faire dans Draw.
 // Mais cela permet de découpler le calcul de l'affichage.
 func (f *Floor) Update(camXPos, camYPos int) {
+
+	if ebiten.IsKeyPressed(ebiten.KeyEnter) {
+		f.Init()
+	}
+
 	topLeftX := camXPos - configuration.Global.ScreenCenterTileX
 	topLeftY := camYPos - configuration.Global.ScreenCenterTileY
 	switch configuration.Global.FloorKind {

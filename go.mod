@@ -5,6 +5,7 @@ go 1.21
 require github.com/hajimehoshi/ebiten/v2 v2.5.9
 
 require (
+	github.com/aquilax/go-perlin v1.1.0
 	github.com/ebitengine/purego v0.4.0 // indirect
 	github.com/go-gl/glfw/v3.3/glfw v0.0.0-20221017161538-93cebf72946b // indirect
 	github.com/jezek/xgb v1.1.0 // indirect

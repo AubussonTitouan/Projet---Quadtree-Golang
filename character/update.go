@@ -1,6 +1,8 @@
 package character
 
 import (
+	"fmt"
+
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -11,7 +13,10 @@ import (
 // de temps, c'est-à-dire tous les 1/60 secondes.
 func (c *Character) Update(blocking [4]bool) {
 
-	movingBy := 5
+	movingBy := 1
+
+	wX, wY := ebiten.Wheel()
+	configuration.Debug = fmt.Sprintf("X%.2f Y%.2f", wX, wY)
 
 	if !c.moving {
 		if ebiten.IsKeyPressed(ebiten.KeyRight) {
@@ -49,8 +54,8 @@ func (c *Character) Update(blocking [4]bool) {
 			if c.shift > configuration.Global.TileSize-shiftStep {
 				c.shift = 0
 				c.moving = false
-				c.X += c.xInc
-				c.Y += c.yInc
+				c.X = (c.X + c.xInc) % configuration.MaxTile.X
+				c.Y = (c.Y + c.yInc) % configuration.MaxTile.Y
 				c.xInc = 0
 				c.yInc = 0
 			}

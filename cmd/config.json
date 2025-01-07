@@ -1,10 +1,10 @@
 {
     "DebugMode": false,
-    "NumTileX": 500,
-    "NumTileY": 500,
+    "NumTileX": 9,
+    "NumTileY": 9,
     "TileSize": 16,
     "NumCharacterAnimImages": 1,
-    "NumFramePerCharacterAnimImage": 1,
+    "NumFramePerCharacterAnimImage":4,
     "NumTileForDebug": 6,
     "CameraMode": 1,
     "FloorKind": 2,

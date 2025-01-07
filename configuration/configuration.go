@@ -49,6 +49,11 @@ type Configuration struct {
 	ScreenCenterTileX, ScreenCenterTileY int `json:"-"`
 }
 
+type MaxNumberTile struct {
+	X int
+	Y int
+}
+
 // Global est la variable qui contient la configuration
 // du jeu. Sa valeur est fixée à partir de la lecture d'un
 // fichier de configuration par la fonction Load. C'est
@@ -56,6 +61,7 @@ type Configuration struct {
 // pour accéder à la configuration depuis d'autres paquets.
 var Global Configuration
 var Debug string
+var MaxTile MaxNumberTile
 
 // Load se charge de lire un fichier de configuration, de
 // remplir les champs obtenus par simple lecture, puis

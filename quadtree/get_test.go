@@ -376,6 +376,171 @@ func TestGetContentReduction(t *testing.T) {
 
 }
 
+func TestSpeed(t *testing.T) {
+	trees := []Quadtree{
+		{width: 8, height: 8,
+			root: &node{topLeftX: 0, topLeftY: 0, width: 8, height: 8,
+				topLeftNode: &node{topLeftX: 0, topLeftY: 0, width: 4, height: 4,
+					topLeftNode:     &node{topLeftX: 0, topLeftY: 0, width: 2, height: 2, isLeaf: true, content: 1},
+					topRightNode:    &node{topLeftX: 2, topLeftY: 0, width: 2, height: 2, isLeaf: true, content: 2},
+					bottomLeftNode:  &node{topLeftX: 0, topLeftY: 2, width: 2, height: 2, isLeaf: true, content: 2},
+					bottomRightNode: &node{topLeftX: 2, topLeftY: 2, width: 2, height: 2, isLeaf: true, content: 3},
+				},
+				topRightNode: &node{topLeftX: 4, topLeftY: 0, width: 4, height: 4,
+					topLeftNode:     &node{topLeftX: 4, topLeftY: 0, width: 2, height: 2, isLeaf: true, content: 3},
+					topRightNode:    &node{topLeftX: 6, topLeftY: 0, width: 2, height: 2, isLeaf: true, content: 4},
+					bottomLeftNode:  &node{topLeftX: 4, topLeftY: 2, width: 2, height: 2, isLeaf: true, content: 4},
+					bottomRightNode: &node{topLeftX: 6, topLeftY: 2, width: 2, height: 2, isLeaf: true, content: 1},
+				},
+				bottomLeftNode:  &node{topLeftX: 0, topLeftY: 4, width: 4, height: 4, isLeaf: true, content: 1},
+				bottomRightNode: &node{topLeftX: 4, topLeftY: 4, width: 4, height: 4, isLeaf: true, content: 2},
+			},
+		},
+		{width: 6, height: 5,
+			root: &node{topLeftX: 0, topLeftY: 0, width: 6, height: 5,
+				topLeftNode:  &node{topLeftX: 0, topLeftY: 0, width: 3, height: 2, isLeaf: true, content: 1},
+				topRightNode: &node{topLeftX: 3, topLeftY: 0, width: 3, height: 2, isLeaf: true, content: 2},
+				bottomLeftNode: &node{topLeftX: 0, topLeftY: 2, width: 3, height: 3,
+					topLeftNode:     &node{topLeftX: 0, topLeftY: 2, width: 1, height: 1, isLeaf: true, content: 1},
+					topRightNode:    &node{topLeftX: 1, topLeftY: 2, width: 2, height: 1, isLeaf: true, content: 1},
+					bottomLeftNode:  &node{topLeftX: 0, topLeftY: 3, width: 1, height: 2, isLeaf: true, content: 3},
+					bottomRightNode: &node{topLeftX: 1, topLeftY: 3, width: 2, height: 2, isLeaf: true, content: 3},
+				},
+				bottomRightNode: &node{topLeftX: 3, topLeftY: 2, width: 3, height: 3, isLeaf: true, content: 4},
+			},
+		},
+	}
+
+	requests := [][]requestedWindow{
+		{
+			{topLeftX: 0, topLeftY: 0, width: 8, height: 8, expectedResult: [][]int{
+				{1, 1, 2, 2, 3, 3, 4, 4},
+				{1, 1, 2, 2, 3, 3, 4, 4},
+				{2, 2, 3, 3, 4, 4, 1, 1},
+				{2, 2, 3, 3, 4, 4, 1, 1},
+				{1, 1, 1, 1, 2, 2, 2, 2},
+				{1, 1, 1, 1, 2, 2, 2, 2},
+				{1, 1, 1, 1, 2, 2, 2, 2},
+				{1, 1, 1, 1, 2, 2, 2, 2},
+			}},
+			{topLeftX: 0, topLeftY: 0, width: 5, height: 5, expectedResult: [][]int{
+				{1, 1, 2, 2, 3},
+				{1, 1, 2, 2, 3},
+				{2, 2, 3, 3, 4},
+				{2, 2, 3, 3, 4},
+				{1, 1, 1, 1, 2},
+			}}, {topLeftX: 3, topLeftY: 3, width: 5, height: 5, expectedResult: [][]int{
+				{3, 4, 4, 1, 1},
+				{1, 2, 2, 2, 2},
+				{1, 2, 2, 2, 2},
+				{1, 2, 2, 2, 2},
+				{1, 2, 2, 2, 2},
+			}},
+			{topLeftX: 1, topLeftY: 1, width: 6, height: 6, expectedResult: [][]int{
+				{1, 2, 2, 3, 3, 4},
+				{2, 3, 3, 4, 4, 1},
+				{2, 3, 3, 4, 4, 1},
+				{1, 1, 1, 2, 2, 2},
+				{1, 1, 1, 2, 2, 2},
+				{1, 1, 1, 2, 2, 2},
+			}},
+			{topLeftX: 5, topLeftY: 2, width: 7, height: 7, expectedResult: [][]int{
+				{4, 1, 1, -1, -1, -1, -1},
+				{4, 1, 1, -1, -1, -1, -1},
+				{2, 2, 2, -1, -1, -1, -1},
+				{2, 2, 2, -1, -1, -1, -1},
+				{2, 2, 2, -1, -1, -1, -1},
+				{2, 2, 2, -1, -1, -1, -1},
+				{-1, -1, -1, -1, -1, -1, -1},
+			}},
+		},
+		{
+			{topLeftX: 0, topLeftY: 0, width: 6, height: 5, expectedResult: [][]int{
+				{1, 1, 1, 2, 2, 2},
+				{1, 1, 1, 2, 2, 2},
+				{1, 1, 1, 4, 4, 4},
+				{3, 3, 3, 4, 4, 4},
+				{3, 3, 3, 4, 4, 4},
+			}},
+			{topLeftX: 0, topLeftY: 0, width: 4, height: 4, expectedResult: [][]int{
+				{1, 1, 1, 2},
+				{1, 1, 1, 2},
+				{1, 1, 1, 4},
+				{3, 3, 3, 4},
+			}},
+			{topLeftX: 1, topLeftY: 0, width: 4, height: 4, expectedResult: [][]int{
+				{1, 1, 2, 2},
+				{1, 1, 2, 2},
+				{1, 1, 4, 4},
+				{3, 3, 4, 4},
+			}},
+			{topLeftX: 2, topLeftY: 0, width: 4, height: 4, expectedResult: [][]int{
+				{1, 2, 2, 2},
+				{1, 2, 2, 2},
+				{1, 4, 4, 4},
+				{3, 4, 4, 4},
+			}},
+			{topLeftX: 0, topLeftY: 1, width: 4, height: 4, expectedResult: [][]int{
+				{1, 1, 1, 2},
+				{1, 1, 1, 4},
+				{3, 3, 3, 4},
+				{3, 3, 3, 4},
+			}},
+			{topLeftX: 1, topLeftY: 1, width: 4, height: 4, expectedResult: [][]int{
+				{1, 1, 2, 2},
+				{1, 1, 4, 4},
+				{3, 3, 4, 4},
+				{3, 3, 4, 4},
+			}},
+			{topLeftX: 2, topLeftY: 1, width: 4, height: 4, expectedResult: [][]int{
+				{1, 2, 2, 2},
+				{1, 4, 4, 4},
+				{3, 4, 4, 4},
+				{3, 4, 4, 4},
+			}},
+			{topLeftX: 4, topLeftY: 2, width: 4, height: 4, expectedResult: [][]int{
+				{4, 4, -1, -1},
+				{4, 4, -1, -1},
+				{4, 4, -1, -1},
+				{-1, -1, -1, -1},
+			}},
+			{topLeftX: -2, topLeftY: -1, width: 4, height: 4, expectedResult: [][]int{
+				{-1, -1, -1, -1},
+				{-1, -1, 1, 1},
+				{-1, -1, 1, 1},
+				{-1, -1, 1, 1},
+			}},
+			{topLeftX: -1, topLeftY: 3, width: 8, height: 3, expectedResult: [][]int{
+				{-1, 3, 3, 3, 4, 4, 4, -1},
+				{-1, 3, 3, 3, 4, 4, 4, -1},
+				{-1, -1, -1, -1, -1, -1, -1, -1},
+			}},
+		},
+	}
+
+	for b := 0; b < 500000; b++ {
+		for i, rSet := range requests {
+
+			for _, r := range rSet {
+
+				res := make([][]int, r.height)
+				for y := range res {
+					res[y] = make([]int, r.width)
+				}
+
+				trees[i].GetContent(r.topLeftX, r.topLeftY, res)
+
+				if !equalContent(r.expectedResult, res) {
+					treeAsText := trees[i].GetAsText("fullContent")
+					t.Fatalf("Le résultat attendu pour le quadtree \n%s\n avec (topLeftX, topLeftY) = (%d, %d) était le tableau %v mais le résultat retourné par GetContent est %v", treeAsText, r.topLeftX, r.topLeftY, r.expectedResult, res)
+				}
+			}
+
+		}
+	}
+
+}
+
 // Vérifie si deux tableaux de tableaux d'entiers sont
 // égaux ou pas.
 func equalContent(c1, c2 [][]int) bool {
