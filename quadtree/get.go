@@ -45,7 +45,7 @@ func getFromNode(topLeftX, topLeftY int, node *node, contentHolder [][]int) {
 	endX := min(node.width, len(contentHolder[0])-relativeTopX)
 	endY := min(node.height, len(contentHolder)-relativeTopY)
 
-	debugColor := (node.topLeftX*7 + node.topLeftY*13) % 9
+	debugColor := (node.topLeftX*7 + node.topLeftY*13) % 4
 
 	// Fill visible portion of node
 	for y := startY; y < endY; y++ {

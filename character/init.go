@@ -6,6 +6,6 @@ package character
 func (c *Character) Init(floorWidth, floorHeight int) {
 	c.animationStep = 1
 
-	c.X = floorWidth / 2
-	c.Y = floorHeight / 2
+	c.X = 0
+	c.Y = 0
 }

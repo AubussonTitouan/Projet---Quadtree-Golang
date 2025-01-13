@@ -16,9 +16,9 @@ const (
 )
 
 func Enable() {
-	config := configuration.Global.Extensions.ProceduralGeneration
-
+	config := &configuration.Global.Extensions.ProceduralGeneration
 	if config.Seed == 0 {
+
 		config.Seed = rand.Int63()
 	}
 
@@ -26,14 +26,14 @@ func Enable() {
 }
 
 func GenerateMap(offsetX, offsetY int) [][]int {
-	config := configuration.Global.Extensions.ProceduralGeneration
+	config := &configuration.Global.Extensions.ProceduralGeneration
 
 	// Initialisation du générateur Perlin
-	alpha := 2.55
-	beta := 1.95
+	alpha := 2.8
+	beta := 2.3
 	width := config.Size
 	height := config.Size
-	scale := 15.0
+	scale := 35.0
 	var n int32 = 3
 	perlin := perlin.NewPerlin(alpha, beta, n, config.Seed)
 
@@ -57,16 +57,12 @@ func GenerateMap(offsetX, offsetY int) [][]int {
 
 			// Déterminer le type de bloc en fonction de la valeur normalisée
 			switch {
-			case normalized < 0.50:
+			case normalized < 0.47:
 				terrain[y][x] = Water // Eau
-			case normalized < 0.6:
+			case normalized < 0.53:
 				terrain[y][x] = Sand // Sable
-			case normalized < 0.75:
-				terrain[y][x] = Grass // Herbe
-			case normalized < 0.90:
-				terrain[y][x] = Rock // Roche
 			default:
-				terrain[y][x] = Wood // Bois (arbres)
+				terrain[y][x] = Grass // Bois (arbres)
 			}
 		}
 	}

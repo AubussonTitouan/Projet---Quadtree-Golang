@@ -24,6 +24,6 @@ type WalkOnWaterConfig struct {
 }
 
 type AnimationConfig struct {
-	Enable bool
-	Water  bool
+	Enabled bool
+	Water   bool
 }

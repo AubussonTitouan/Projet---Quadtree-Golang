@@ -105,7 +105,7 @@ func saveMap(mapData []string, outputPath string) error {
 }
 
 func Enable() {
-	config := configuration.Global.Extensions.ImageMapMaker
+	config := &configuration.Global.Extensions.ImageMapMaker
 	imagePath := config.MapMakerFile // Chemin de l'image
 	outputPath := config.SaveAs      // Chemin de sortie
 

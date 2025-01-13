@@ -1,14 +1,12 @@
 package assets
 
 import (
-	"bufio"
 	"bytes"
 	"image"
 	"log"
 	"os"
 
 	_ "embed"
-	_ "image/png"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
@@ -41,11 +39,10 @@ func Load() {
 		log.Fatal("Error while opening floor texture", err)
 	}
 	defer file.Close()
-	reader := bufio.NewReader(file)
 
-	decoded, _, err := image.Decode(reader)
+	decoded, _, err := image.Decode(file)
 	if err != nil {
-		log.Fatal(err)
+		log.Fatal("LOLO", err)
 	}
 	FloorImage = ebiten.NewImageFromImage(decoded)
 

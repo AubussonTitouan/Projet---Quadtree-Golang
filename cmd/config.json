@@ -1,26 +1,26 @@
 {
     "DebugMode": false,
-    "NumTileX": 52,
-    "NumTileY": 52,
+    "NumTileX": 30,
+    "NumTileY": 30,
     "TileSize": 16,
     "NumCharacterAnimImages": 1,
     "NumFramePerCharacterAnimImage":4,
     "NumTileForDebug": 6,
     "CameraMode": 1,
     "FloorKind": 2,
-    "FloorTexture": "../assets/floor.png",
-    "FloorFile": "../floor-files/yo",
+    "FloorTexture": "../assets/floor-1.png",
+    "FloorFile": "../floor-files/validation",
     
     "Extensions": {
         "ImageMapMaker": {
-            "Enabled": true,
+            "Enabled": false,
             "MapMakerFile": "../extensions/imagemapmaker/assets/shereko.jpg",
             "SaveAs": "../floor-files/yobgdelastreet"
         },
         "ProceduralGeneration": { 
-            "Enabled": false,
+            "Enabled": true,
             "Seed": 0,
-            "Size": 50
+            "Size": 2048
         },
         "WalkOnWater":{
             "Enabled": true

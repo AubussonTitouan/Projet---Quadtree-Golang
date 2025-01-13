@@ -7,7 +7,9 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
+	"gitlab.univ-nantes.fr/jezequel-l/quadtree/extensions/animation"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/extensions/imagemapmaker"
+	"gitlab.univ-nantes.fr/jezequel-l/quadtree/extensions/proceduralgeneration"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/game"
 
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/assets"
@@ -18,6 +20,14 @@ func initExtensions() {
 
 	if exts.ImageMapMaker.Enabled {
 		imagemapmaker.Enable()
+	}
+
+	if exts.ProceduralGeneration.Enabled {
+		proceduralgeneration.Enable()
+	}
+
+	if exts.Animation.Enabled {
+		animation.Enable()
 	}
 }
 

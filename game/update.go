@@ -1,10 +1,14 @@
 package game
 
 import (
+	"fmt"
+
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 )
+
+var Zoom int = 0
 
 // Update met à jour les données du jeu à chaque 1/60 de seconde.
 // Il faut bien faire attention à l'ordre des mises-à-jour car elles
@@ -16,6 +20,11 @@ func (g *Game) Update() error {
 	if inpututil.IsKeyJustPressed(ebiten.KeyD) {
 		configuration.Global.DebugMode = !configuration.Global.DebugMode
 	}
+
+	_, wheelY := ebiten.Wheel()
+
+	Zoom += int(wheelY)
+	configuration.Debug = fmt.Sprint(Zoom)
 
 	g.character.Update(g.floor.Blocking(g.character.X, g.character.Y, g.camera.X, g.camera.Y))
 	g.camera.Update(g.character.X, g.character.Y)

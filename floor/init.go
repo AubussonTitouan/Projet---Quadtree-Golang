@@ -8,6 +8,7 @@ import (
 	"strconv"
 
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
+	"gitlab.univ-nantes.fr/jezequel-l/quadtree/extensions/proceduralgeneration"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/quadtree"
 )
 
@@ -21,7 +22,7 @@ func (f *Floor) Init() {
 	var fullContent [][]int
 
 	if configuration.Global.Extensions.ProceduralGeneration.Enabled {
-		fullContent = generateMap()
+		fullContent = proceduralgeneration.GenerateMap(0, 0)
 	} else {
 		fullContent = readFloorFromFile(configuration.Global.FloorFile)
 	}
@@ -65,7 +66,7 @@ func readFloorFromFile(fileName string) (floorContent [][]int) {
 		lineLength := len(line)
 
 		if width != lineLength {
-			if width == 0 {
+			if width == 0 { // Génère une carte procédurale en 2D
 				width = lineLength // Set the width to the first line length
 			} else {
 				logFloorFileFatal(fmt.Sprintf("Expected a length of %d", width), fileName, height)
@@ -90,9 +91,4 @@ func readFloorFromFile(fileName string) (floorContent [][]int) {
 	configuration.MaxTile = configuration.MaxNumberTile{X: width, Y: height}
 	//fmt.Println(floorContent)
 	return floorContent
-}
-
-// Génère une carte procédurale en 2D
-func generateMap() [][]int {
-
 }

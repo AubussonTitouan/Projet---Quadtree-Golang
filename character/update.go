@@ -1,8 +1,6 @@
 package character
 
 import (
-	"fmt"
-
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -14,9 +12,6 @@ import (
 func (c *Character) Update(blocking [4]bool) {
 
 	movingBy := 1
-
-	wX, wY := ebiten.Wheel()
-	configuration.Debug = fmt.Sprintf("X%.2f Y%.2f", wX, wY)
 
 	if !c.moving {
 		if ebiten.IsKeyPressed(ebiten.KeyRight) {
