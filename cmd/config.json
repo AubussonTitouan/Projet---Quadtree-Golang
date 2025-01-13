@@ -18,7 +18,7 @@
             "SaveAs": "../floor-files/yobgdelastreet"
         },
         "ProceduralGeneration": { 
-            "Enabled": true,
+            "Enabled": false,
             "Seed": 0,
             "Size": 2048
         },
@@ -26,8 +26,14 @@
             "Enabled": true
         },
         "Animation":{
-            "Enabled":true,
-            "Water":true
+            "Enabled":false,
+            "Water":false
+        },
+        "Connected_texture":{
+            "Enabled":false
+        },
+        "Smooth_camera":{
+            "Enabled":true
         }
 
     }

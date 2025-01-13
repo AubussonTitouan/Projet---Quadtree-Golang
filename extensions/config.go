@@ -5,6 +5,8 @@ type ExtensionConfigurations struct {
 	ProceduralGeneration ProceduralGenerationConfig
 	WalkOnWater          WalkOnWaterConfig
 	Animation            AnimationConfig
+	ConnectedTextures    ConnectedTexturesConfig
+	SmoothCamera         SmoothCameraConfig
 }
 
 type ImageMapMakerConfig struct {
@@ -26,4 +28,12 @@ type WalkOnWaterConfig struct {
 type AnimationConfig struct {
 	Enabled bool
 	Water   bool
+}
+
+type ConnectedTexturesConfig struct {
+	Enabled bool
+}
+
+type SmoothCameraConfig struct {
+	Enabled bool
 }
