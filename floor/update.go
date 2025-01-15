@@ -52,10 +52,11 @@ func (f *Floor) updateGridFloor(topLeftX, topLeftY int) {
 }
 
 func (f *Floor) resetContent() {
-	f.content = make([][]int, configuration.Global.NumTileY)
+
+	f.content = make([][]int, configuration.Global.NumTileY+f.ext)
 
 	for contentY := range f.content {
-		f.content[contentY] = make([]int, configuration.Global.NumTileX)
+		f.content[contentY] = make([]int, configuration.Global.NumTileX+f.ext)
 		for contentX := range f.content[contentY] {
 			f.content[contentY][contentX] = -1
 		}
@@ -91,5 +92,12 @@ func (f *Floor) updateFromFileFloor(topLeftX, topLeftY int) {
 
 // le sol est récupéré depuis un quadtree, qui a été lu dans un fichier
 func (f *Floor) updateQuadtreeFloor(topLeftX, topLeftY int) {
+	if configuration.NeedZoomRerender {
+		f.content = make([][]int, configuration.Global.NumTileY+f.ext)
+		for y := 0; y < len(f.content); y++ {
+			f.content[y] = make([]int, configuration.Global.NumTileX+f.ext)
+		}
+	}
+
 	f.quadtreeContent.GetContent(topLeftX, topLeftY, f.content)
 }

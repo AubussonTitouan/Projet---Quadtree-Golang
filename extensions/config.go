@@ -7,6 +7,7 @@ type ExtensionConfigurations struct {
 	Animation            AnimationConfig
 	ConnectedTextures    ConnectedTexturesConfig
 	SmoothCamera         SmoothCameraConfig
+	WheelZoom            WheelZoomConfig
 }
 
 type ImageMapMakerConfig struct {
@@ -35,5 +36,9 @@ type ConnectedTexturesConfig struct {
 }
 
 type SmoothCameraConfig struct {
+	Enabled bool
+}
+
+type WheelZoomConfig struct {
 	Enabled bool
 }

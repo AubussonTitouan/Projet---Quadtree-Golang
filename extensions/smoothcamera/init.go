@@ -1,11 +1,5 @@
-Package SmoothCamera
+package smoothcamera
 
-import (
-		"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
-)
+func UpdateCameraPos() {
 
-Func Enable(){ 
-
-
-	
 }

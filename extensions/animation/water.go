@@ -35,14 +35,11 @@ func Enable() {
 	WaterAnimation = WaterAnimationSettings{SpriteSheet: WaterImage, CurrentFrame: 0}
 }
 
-func Draw(screen *ebiten.Image, x, y int) {
-	op := &ebiten.DrawImageOptions{}
-	op.GeoM.Translate(float64(x*configuration.Global.TileSize), float64(y*configuration.Global.TileSize))
-
+func Draw(x, y int) *ebiten.Image {
 	frameY := (WaterAnimation.CurrentFrame / (Duration / (MaxFrames - 1))) * configuration.Global.TileSize
 
 	subImage := WaterAnimation.SpriteSheet.SubImage(image.Rect(0, frameY, configuration.Global.TileSize, frameY+configuration.Global.TileSize)).(*ebiten.Image)
-	screen.DrawImage(subImage, op)
+	return subImage
 }
 
 func IncrementFrame(deltaTime int64) {

@@ -1,10 +1,10 @@
 package character
 
 const (
-	orientedDown int = iota
-	orientedLeft
-	orientedRight
-	orientedUp
+	OrientedDown int = iota
+	OrientedLeft
+	OrientedRight
+	OrientedUp
 )
 
 // Character définit les charactéristiques du personnage.
@@ -24,10 +24,10 @@ const (
 //     ont eu lieu depuis la dernière étape d'animation.
 type Character struct {
 	X, Y                int
-	orientation         int
+	Orientation         int
 	animationStep       int
 	xInc, yInc          int
 	moving              bool
-	shift               int
+	Shift               int
 	animationFrameCount int
 }

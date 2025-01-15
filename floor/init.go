@@ -14,9 +14,15 @@ import (
 
 // Init initialise les structures de données internes de f.
 func (f *Floor) Init() {
-	f.content = make([][]int, configuration.Global.NumTileY)
+	f.ext = 0
+
+	if configuration.Global.Extensions.SmoothCamera.Enabled {
+		f.ext = 2
+	}
+
+	f.content = make([][]int, configuration.Global.NumTileY+f.ext)
 	for y := 0; y < len(f.content); y++ {
-		f.content[y] = make([]int, configuration.Global.NumTileX)
+		f.content[y] = make([]int, configuration.Global.NumTileX+f.ext)
 	}
 
 	var fullContent [][]int

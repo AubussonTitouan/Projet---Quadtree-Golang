@@ -1,10 +1,10 @@
 {
     "DebugMode": false,
-    "NumTileX": 30,
-    "NumTileY": 30,
+    "NumTileX": 16,
+    "NumTileY": 16,
     "TileSize": 16,
     "NumCharacterAnimImages": 1,
-    "NumFramePerCharacterAnimImage":4,
+    "NumFramePerCharacterAnimImage":1,
     "NumTileForDebug": 6,
     "CameraMode": 1,
     "FloorKind": 2,
@@ -18,21 +18,24 @@
             "SaveAs": "../floor-files/yobgdelastreet"
         },
         "ProceduralGeneration": { 
-            "Enabled": false,
+            "Enabled": true,
             "Seed": 0,
-            "Size": 2048
+            "Size": 1024
         },
         "WalkOnWater":{
             "Enabled": true
         },
         "Animation":{
-            "Enabled":false,
-            "Water":false
+            "Enabled":true,
+            "Water":true
         },
-        "Connected_texture":{
+        "ConnectedTexture":{
             "Enabled":false
         },
-        "Smooth_camera":{
+        "SmoothCamera":{
+            "Enabled":true
+        },
+        "WheelZoom":{
             "Enabled":true
         }
 

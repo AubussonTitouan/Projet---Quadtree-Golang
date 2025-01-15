@@ -15,25 +15,25 @@ func (c *Character) Update(blocking [4]bool) {
 
 	if !c.moving {
 		if ebiten.IsKeyPressed(ebiten.KeyRight) {
-			c.orientation = orientedRight
+			c.Orientation = OrientedRight
 			if !blocking[1] {
 				c.xInc = movingBy
 				c.moving = true
 			}
 		} else if ebiten.IsKeyPressed(ebiten.KeyLeft) {
-			c.orientation = orientedLeft
+			c.Orientation = OrientedLeft
 			if !blocking[3] {
 				c.xInc = -movingBy
 				c.moving = true
 			}
 		} else if ebiten.IsKeyPressed(ebiten.KeyUp) {
-			c.orientation = orientedUp
+			c.Orientation = OrientedUp
 			if !blocking[0] {
 				c.yInc = -movingBy
 				c.moving = true
 			}
 		} else if ebiten.IsKeyPressed(ebiten.KeyDown) {
-			c.orientation = orientedDown
+			c.Orientation = OrientedDown
 			if !blocking[2] {
 				c.yInc = movingBy
 				c.moving = true
@@ -44,10 +44,10 @@ func (c *Character) Update(blocking [4]bool) {
 		if c.animationFrameCount >= configuration.Global.NumFramePerCharacterAnimImage {
 			c.animationFrameCount = 0
 			shiftStep := configuration.Global.TileSize / configuration.Global.NumCharacterAnimImages
-			c.shift += shiftStep
+			c.Shift += shiftStep
 			c.animationStep = -c.animationStep
-			if c.shift > configuration.Global.TileSize-shiftStep {
-				c.shift = 0
+			if c.Shift > configuration.Global.TileSize-shiftStep {
+				c.Shift = 0
 				c.moving = false
 				c.X = (c.X + c.xInc) % configuration.MaxTile.X
 				c.Y = (c.Y + c.yInc) % configuration.MaxTile.Y

@@ -8,8 +8,6 @@ import (
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 )
 
-var Zoom int = 0
-
 // Update met à jour les données du jeu à chaque 1/60 de seconde.
 // Il faut bien faire attention à l'ordre des mises-à-jour car elles
 // dépendent les unes des autres (par exemple, pour le moment, la
@@ -21,11 +19,14 @@ func (g *Game) Update() error {
 		configuration.Global.DebugMode = !configuration.Global.DebugMode
 	}
 
-	_, wheelY := ebiten.Wheel()
+	if configuration.Global.Extensions.WheelZoom.Enabled {
+		_, wheelY := ebiten.Wheel()
 
-	Zoom += int(wheelY)
-	configuration.Debug = fmt.Sprint(Zoom)
-
+		if wheelY != 0 {
+			configuration.SetZoom(configuration.Zoom + int(wheelY)*2)
+		}
+	}
+	configuration.Debug = fmt.Sprintf("Zoom: %d", configuration.Zoom)
 	g.character.Update(g.floor.Blocking(g.character.X, g.character.Y, g.camera.X, g.camera.Y))
 	g.camera.Update(g.character.X, g.character.Y)
 	g.floor.Update(g.camera.X, g.camera.Y)

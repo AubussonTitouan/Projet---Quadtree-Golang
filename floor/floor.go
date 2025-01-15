@@ -13,6 +13,7 @@ import "gitlab.univ-nantes.fr/jezequel-l/quadtree/quadtree"
 type Floor struct {
 	content         [][]int
 	fullContent     [][]int
+	ext             int
 	quadtreeContent quadtree.Quadtree
 }
 

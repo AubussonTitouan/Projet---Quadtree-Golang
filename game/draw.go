@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"image/color"
 
+	"gitlab.univ-nantes.fr/jezequel-l/quadtree/character"
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -16,11 +17,30 @@ import (
 // Il faut faire attention à l'ordre d'affichage pour éviter d'avoir
 // des éléments qui en cachent d'autres.
 func (g *Game) Draw(screen *ebiten.Image) {
-	g.floor.Draw(screen)
+	if configuration.Global.Extensions.SmoothCamera.Enabled {
+		switch g.character.Orientation {
+		case character.OrientedDown:
+			g.camera.YShift = g.character.Shift
+		case character.OrientedUp:
+			g.camera.YShift = -g.character.Shift
+		case character.OrientedLeft:
+			g.camera.XShift = -g.character.Shift
+		case character.OrientedRight:
+			g.camera.XShift = g.character.Shift
+		}
+	}
+
+	g.floor.Draw(screen, g.camera.XShift, g.camera.YShift)
 	g.character.Draw(screen, g.camera.X, g.camera.Y)
 
 	if configuration.Global.DebugMode {
 		g.drawDebug(screen)
+	}
+
+	if configuration.NeedZoomRerender {
+		configuration.Global.NumTileX = configuration.InitialNumTileX + configuration.Zoom
+		configuration.Global.NumTileY = configuration.InitialNumTileY + configuration.Zoom
+		configuration.SetComputedFields()
 	}
 }
 

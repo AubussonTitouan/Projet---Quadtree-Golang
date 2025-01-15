@@ -128,40 +128,6 @@ func getFromNode(topLeftX, topLeftY int, root *node, contentHolder [][]int) {
 }
 */
 
-func getContentIteratif(root *node, topLeftX int, topLeftY int, width int, height int, contentHolder [][]int) {
-	stack := []*node{root}
-
-	for len(stack) > 0 {
-		n := stack[len(stack)-1]
-		stack = stack[:len(stack)-1]
-
-		if n.topLeftX+n.width-1 < topLeftX || n.topLeftX > topLeftX+len(contentHolder[0])-1 || n.topLeftY+n.height-1 < topLeftY || n.topLeftY > topLeftY+len(contentHolder)-1 {
-			continue
-		}
-
-		if n.isLeaf {
-			for x := max(n.topLeftX, topLeftX); x < min(n.topLeftX+n.width, topLeftX+len(contentHolder[0])); x++ {
-				for y := max(n.topLeftY, topLeftY); y < min(n.topLeftY+n.height, topLeftY+len(contentHolder)); y++ {
-					contentHolder[y-topLeftY][x-topLeftX] = n.content
-				}
-			}
-		} else {
-			if n.topLeftNode != nil {
-				stack = append(stack, n.topLeftNode)
-			}
-			if n.topRightNode != nil {
-				stack = append(stack, n.topRightNode)
-			}
-			if n.bottomLeftNode != nil {
-				stack = append(stack, n.bottomLeftNode)
-			}
-			if n.bottomRightNode != nil {
-				stack = append(stack, n.bottomRightNode)
-			}
-		}
-	}
-}
-
 /*
 _/﹋\_
 (҂`_´)

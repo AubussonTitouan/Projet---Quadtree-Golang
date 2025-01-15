@@ -66,6 +66,14 @@ type MaxNumberTile struct {
 var Global Configuration
 var Debug string
 var MaxTile MaxNumberTile
+var Zoom int = 0
+var NeedZoomRerender bool = false
+var InitialNumTileX, InitialNumTileY int
+
+const (
+	MinNumTile = 5
+	MaxNumTile = 50
+)
 
 // Load se charge de lire un fichier de configuration, de
 // remplir les champs obtenus par simple lecture, puis
@@ -81,14 +89,22 @@ func Load(configurationFileName string) {
 		log.Fatal("Error while reading configuration file: ", err)
 	}
 
-	setComputedFields()
+	SetComputedFields()
 }
 
 // setComputedFields se charge de remplir les champs calculés
 // de la configuration à partir des autres champs.
-func setComputedFields() {
+func SetComputedFields() {
 	Global.ScreenWidth = Global.NumTileX * Global.TileSize
 	Global.ScreenHeight = Global.NumTileY * Global.TileSize
 	Global.ScreenCenterTileX = Global.NumTileX / 2
 	Global.ScreenCenterTileY = Global.NumTileY / 2
+}
+
+func SetZoom(zoom int) {
+	if InitialNumTileX+zoom < MinNumTile || InitialNumTileY+zoom < MinNumTile || InitialNumTileX+zoom > MaxNumTile || InitialNumTileY+zoom > MaxNumTile {
+		return
+	}
+	Zoom = zoom
+	NeedZoomRerender = true
 }

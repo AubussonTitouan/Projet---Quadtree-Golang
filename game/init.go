@@ -6,6 +6,8 @@ import "gitlab.univ-nantes.fr/jezequel-l/quadtree/configuration"
 // faire attention à l'ordre des initialisation car elles
 // pourraient dépendre les unes des autres.
 func (g *Game) Init() {
+	configuration.InitialNumTileX = configuration.Global.NumTileX
+	configuration.InitialNumTileY = configuration.Global.NumTileY
 	g.floor.Init()
 	//g.character.Init(g.floor.GetWidth(), g.floor.GetHeight())
 	g.character.Init(configuration.Global.NumTileX, configuration.Global.NumTileY)
