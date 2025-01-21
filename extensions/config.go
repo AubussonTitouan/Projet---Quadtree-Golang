@@ -5,7 +5,6 @@ type ExtensionConfigurations struct {
 	ProceduralGeneration ProceduralGenerationConfig
 	WalkOnWater          WalkOnWaterConfig
 	Animation            AnimationConfig
-	ConnectedTextures    ConnectedTexturesConfig
 	SmoothCamera         SmoothCameraConfig
 	WheelZoom            WheelZoomConfig
 }

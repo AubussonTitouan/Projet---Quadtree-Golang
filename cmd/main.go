@@ -15,6 +15,7 @@ import (
 	"gitlab.univ-nantes.fr/jezequel-l/quadtree/assets"
 )
 
+// fonction qui permet de charger les extentions si elles sont activées
 func initExtensions() {
 	exts := configuration.Global.Extensions
 
@@ -31,6 +32,7 @@ func initExtensions() {
 	}
 }
 
+// Fonction lanceant le jeu  dans la quel on à rajouter les extensions
 func main() {
 
 	var configFileName string
