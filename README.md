@@ -10,7 +10,7 @@ Cette extension permet de convertir une image en carte puis la charger automatiq
 | Nom          | Valeurs                           | Description                               |
 |--------------|-----------------------------------|-------------------------------------------|
 | Enabled      | `true`, `false`                   | Active ou désactive l'extension           |
-| MapMakerFile | Chemin vers un fichier image      | Chemin de l'image à convertir en carte    |
+| MapMakerFile | Chemin vers un fichier image **png**      | Chemin de l'image **png** à convertir en carte    |
 | SaveAs       | Chemin vers un fichier de sortie  | Chemin où sauvegarder la carte générée    |
 
 ## ProceduralGeneration
