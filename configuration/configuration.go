@@ -50,7 +50,7 @@ type Configuration struct {
 
 	ScreenWidth, ScreenHeight            int `json:"-"`
 	ScreenCenterTileX, ScreenCenterTileY int `json:"-"`
-	Extensions                           extensions.ExtensionConfigurations
+	Extensions                           extensions.ExtensionConfigurations //ajout des config extension
 }
 
 type MaxNumberTile struct {

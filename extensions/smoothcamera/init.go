@@ -1,5 +1,0 @@
-package smoothcamera
-
-func UpdateCameraPos() {
-
-}

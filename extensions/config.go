@@ -31,10 +31,6 @@ type AnimationConfig struct {
 	Water   bool
 }
 
-type ConnectedTexturesConfig struct {
-	Enabled bool
-}
-
 type SmoothCameraConfig struct {
 	Enabled bool
 }

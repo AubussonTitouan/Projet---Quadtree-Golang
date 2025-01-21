@@ -17,7 +17,7 @@ import (
 // Il faut faire attention à l'ordre d'affichage pour éviter d'avoir
 // des éléments qui en cachent d'autres.
 func (g *Game) Draw(screen *ebiten.Image) {
-	if configuration.Global.Extensions.SmoothCamera.Enabled {
+	if configuration.Global.Extensions.SmoothCamera.Enabled {  // Si l'extension SmoothCamera est activer alors nous apliquon le shift utiliser pour le déplacement fluide du personnage à la caméra
 		switch g.character.Orientation {
 		case character.OrientedDown:
 			g.camera.YShift = g.character.Shift

@@ -29,9 +29,6 @@
             "Enabled":true,
             "Water":true
         },
-        "ConnectedTexture":{
-            "Enabled":false
-        },
         "SmoothCamera":{
             "Enabled":true
         },
